@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 
@@ -25,7 +26,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="bg-zinc-950 text-zinc-100 antialiased selection:bg-white selection:text-black">
-        <AppShell>{children}</AppShell>
+        <Suspense fallback={<div className="min-h-screen bg-zinc-950" />}>
+          <AppShell>{children}</AppShell>
+        </Suspense>
       </body>
     </html>
   );
